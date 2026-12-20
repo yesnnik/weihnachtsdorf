@@ -1,1 +1,17 @@
-# weihnachtsdorf
+# Weihnachtsdorf
+
+Animierter Weihnachts-Hintergrund für den Fernseher – ohne YouTube, ohne Werbung.
+Die Szene wird live im Browser gezeichnet. Die Figuren laufen frei herum und
+kommen aus Türen oder von außerhalb des Bildes. Es gibt keine Video-Schleife,
+deshalb springt nichts.
+
+**Öffnen:** https://yesnnik.github.io/weihnachtsdorf/ (sobald GitHub Pages aktiviert ist)
+
+## Aufs iPhone und den Fernseher
+1. Seite in Safari öffnen → Teilen → **Zum Home-Bildschirm** (dann ohne Adressleiste im Vollbild).
+2. iPhone quer halten, Kontrollzentrum → **Bildschirmsynchronisierung** → Fernseher wählen.
+3. Antippen zeigt die Einstellungen: Tag / Abend / Auto (nach Uhrzeit), Schneemenge.
+   Der Bildschirm bleibt automatisch an.
+
+## GitHub Pages einschalten (einmalig)
+Settings → Pages → *Deploy from a branch* → Branch `main`, Ordner `/ (root)` → Save.
