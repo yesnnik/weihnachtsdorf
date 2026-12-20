@@ -788,8 +788,8 @@ function spawnFamily(init){
   people.push(dad);
   const add=o=>people.push(newPerson(Object.assign({x:x+rnd(-20,20),y:y+rnd(4,14),leader:dad,fam:true},o)));
   add({size:0.97,off:{x:-40,y:4},look:Object.assign(makeLook(false),{hat:'cloche',hatCol:'#7a2f3a',coat:'#8b2f2a',long:true,trim:true,carry:'muff',hair:'#6b4a2a',scarf:'#eadfc6'})});
-  add({child:true,size:0.62,off:{x:-20,y:24},look:Object.assign(makeLook(true),{hat:'bow',hair:'#e6c26c',hairHi:'#f6e2a2',hairStyle:'curls',coat:'#3d5a56',scarf:'#b23a2e',mitt:'#b23a2e',carry:null})});
-  add({child:true,size:0.72,off:{x:24,y:20},look:Object.assign(makeLook(true),{hat:'band',hatCol:'#b23a2e',hair:'#ecd394',hairHi:'#faecc0',hairStyle:'straight',coat:'#c49a5c',scarf:'#3d5a56',mitt:'#3d5a56',carry:null})});
+  add({child:true,size:0.72,off:{x:-20,y:24},look:Object.assign(makeLook(true),{hat:'bow',hair:'#e6c26c',hairHi:'#f6e2a2',hairStyle:'curls',coat:'#3d5a56',scarf:'#b23a2e',mitt:'#b23a2e',carry:null})});
+  add({child:true,size:0.62,off:{x:24,y:20},look:Object.assign(makeLook(true),{hat:'band',hatCol:'#b23a2e',hair:'#ecd394',hairHi:'#faecc0',hairStyle:'straight',coat:'#c49a5c',scarf:'#3d5a56',mitt:'#3d5a56',carry:null})});
 }
 let famT=rnd(20,40);
 function moveToward(p,tx,ty,dt,spd){
