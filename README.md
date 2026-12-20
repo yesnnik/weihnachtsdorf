@@ -11,7 +11,7 @@ Video-Schleife, deshalb springt nichts.
 ## Aufs iPhone und den Fernseher
 1. Seite in Safari öffnen → Teilen → **Zum Home-Bildschirm** (dann ohne Adressleiste im Vollbild).
 2. iPhone quer halten, Kontrollzentrum → **Bildschirmsynchronisierung** → Fernseher wählen.
-3. Antippen zeigt die Einstellungen: Tag / Abend / Auto (nach Uhrzeit), Schneemenge, Rahmen an/aus.
+3. Antippen zeigt die Einstellungen: Tag / Abend / Auto (nach Uhrzeit), Schneemenge, Rahmen an/aus, „Ganzes Bild“ (immer gleicher 16:9-Ausschnitt) oder bildschirmfüllend.
    Der Bildschirm bleibt automatisch an.
 
 ## GitHub Pages einschalten (einmalig)
