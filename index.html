@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Weihnachtsdorf">
 <meta name="theme-color" content="#2a1c0c">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 html,body{margin:0;height:100%;background:#1a1208;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
@@ -26,11 +27,19 @@ body.idle{cursor:none}
 .hint{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 20px;border-radius:999px;background:rgba(30,22,14,.72);
  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f6eedd;font:500 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:opacity 1s;pointer-events:none;white-space:nowrap;z-index:2}
 .hint.gone{opacity:0}
+.howto{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(20,14,8,.55);z-index:5}
+.howto.show{display:flex}
+.howto div{max-width:560px;margin:20px;padding:22px 26px;border-radius:22px;background:rgba(36,26,16,.94);color:#f6eedd;font:500 17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+@media (max-height:500px){.howto div{font-size:14px;padding:14px 20px;max-width:600px}.howto ol{margin:6px 0 10px}}
+.howto b{color:#f1dfb0}.howto ol{margin:10px 0 14px;padding-left:22px}.howto button{all:unset;cursor:pointer;padding:9px 18px;border-radius:999px;background:#f1dfb0;color:#2a1d10;font-weight:600}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <canvas id="f"></canvas>
+<div class="howto" id="howto"><div><b>Vollbild auf dem iPhone</b><br>Safari kann Webseiten nicht selbst in den Vollbildmodus schalten. So klappt es ohne Adressleiste und Lesezeichen:
+<ol><li>Auf das <b>Teilen-Symbol</b> tippen (Quadrat mit Pfeil nach oben, evtl. hinter „…“).</li><li><b>„Zum Home-Bildschirm“</b> wählen → Hinzufügen.</li><li>Das Weihnachtsdorf ab jetzt über das neue Symbol auf dem Home-Bildschirm öffnen – dann läuft es im Vollbild.</li></ol>
+<button id="howtoOk">Verstanden</button></div></div>
 <div class="hint" id="hint">Das Bild wird gemalt …</div>
 <div class="ui" id="ui">
  <button data-mode="day">☀︎ Tag</button>
@@ -1183,8 +1192,16 @@ ui.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.mode){mode=b.dataset.mode;localStorage.setItem('wd-mode',mode);applyMode()}
   else if(b.dataset.snow){snowMul=parseFloat(b.dataset.snow);localStorage.setItem('wd-snow',snowMul);buildFlakes();applyMode()}
   else if(b.id==='frm'){frameOn=!frameOn;localStorage.setItem('wd-frame',frameOn?'1':'0');applyMode();resize()}
+  else if(b.id==='fs'&&!HAS_FS){showHowto()}
   else if(b.id==='fs'){const d=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else if(d.requestFullscreen)d.requestFullscreen().catch(()=>{});else if(d.webkitRequestFullscreen)d.webkitRequestFullscreen()}});
-if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))document.getElementById('fs').style.display='none';
+const HAS_FS=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
+const STANDALONE=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
+const IOS=/iPhone|iPod/.test(navigator.userAgent)||(!HAS_FS&&'ontouchend'in document);
+if(STANDALONE||(!HAS_FS&&!IOS))document.getElementById('fs').style.display='none';
+const howto=document.getElementById('howto');
+function showHowto(){howto.classList.add('show')}
+document.getElementById('howtoOk').addEventListener('click',e=>{e.stopPropagation();howto.classList.remove('show')});
+howto.addEventListener('pointerdown',e=>e.stopPropagation());
 let wakeLock=null;
 async function requestWake(){try{if('wakeLock'in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null})}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')requestWake()});
@@ -1229,7 +1246,8 @@ function init(){
   if(nkTarget>0.5)birds.length=0;
   for(let k=0;k<12*30;k++)updateSmoke(1/30);
   const hint=document.getElementById('hint');hint.textContent='Antippen für Einstellungen · iPhone quer halten';
-  setTimeout(()=>hint.classList.add('gone'),5000);requestWake();
+  setTimeout(()=>hint.classList.add('gone'),5000);
+  if(IOS&&!STANDALONE&&!HAS_FS&&!localStorage.getItem('wd-howto')){localStorage.setItem('wd-howto','1');setTimeout(showHowto,5500)}requestWake();
   last=performance.now();requestAnimationFrame(frame);
 }
 setTimeout(init,60);

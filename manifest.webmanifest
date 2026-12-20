@@ -1,0 +1,17 @@
+{
+ "name": "Weihnachtsdorf",
+ "short_name": "Weihnachtsdorf",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#1a1208",
+ "theme_color": "#1a1208",
+ "icons": [
+  {
+   "src": "apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
